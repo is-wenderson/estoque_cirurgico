@@ -1,0 +1,43 @@
+{% extends 'base.html' %} 
+
+{% block title %}Login - Gerenciamento{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+        <div class="card shadow-lg p-4" style="width: 100%; max-width: 400px;">
+            <div class="card-body">
+                <h3 class="card-title text-center text-primary mb-4">
+                    <i class="bi bi-box-arrow-in-right"></i> Acesso ao Gerenciamento
+                </h3>
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    {% if form.errors %}
+                        <div class="alert alert-danger">
+                            Seu nome de usuário e/ou senha estão incorretos. Por favor, tente novamente.
+                        </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label for="{{ form.username.id_for_label }}" class="form-label">Usuário</label>
+                        <input type="text" name="{{ form.username.name }}" id="{{ form.username.id_for_label }}" class="form-control" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="{{ form.password.id_for_label }}" class="form-label">Senha</label>
+                        <input type="password" name="{{ form.password.name }}" id="{{ form.password.id_for_label }}" class="form-control" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                    
+                    <div class="text-center mt-3">
+                        <a href="{% url 'lista_instrumentais' %}" class="btn btn-link">
+                            <i class="bi bi-arrow-left"></i> Voltar ao Catálogo
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock content %}
